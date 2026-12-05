@@ -1,0 +1,174 @@
+:root {
+  --ink: #2a1840;
+  --cream: #fff8ef;
+  --pink: #ff7eb6;
+  --tram: #ffc93c;
+  --azulejo: #2f6fd6;
+  --sunset: linear-gradient(160deg, #ffb38a 0%, #ff7eb6 45%, #7b4fd6 100%);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: 'Quicksand', system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app { position: fixed; inset: 0; }
+
+.scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+/* ---------- intro ---------- */
+.intro-bg, .film-backdrop, .reveal-bg {
+  position: absolute;
+  inset: -40px;
+  background-size: cover;
+  background-position: center;
+}
+.intro-bg { filter: blur(18px) saturate(1.2) brightness(0.55); transform: scale(1.1); }
+
+.intro-content, .card {
+  position: relative;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 520px;
+}
+
+.eyebrow {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: clamp(1.3rem, 5vw, 1.7rem);
+  color: var(--tram);
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2.3rem, 10vw, 3.8rem);
+  line-height: 1.05;
+  margin: 8px 0 18px;
+  text-wrap: balance;
+}
+
+h2 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 11vw, 3.6rem);
+  letter-spacing: 0.04em;
+  color: var(--pink);
+  margin: 4px 0 6px;
+}
+
+.hint { opacity: 0.85; font-size: 1.05rem; margin-bottom: 32px; }
+
+.btn {
+  font: 700 1.2rem 'Quicksand', sans-serif;
+  color: var(--ink);
+  background: var(--tram);
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 38px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(255, 201, 60, 0.35);
+}
+
+/* ---------- film ---------- */
+.film { background: #000; }
+.film-backdrop { filter: blur(30px) brightness(0.45); transform: scale(1.15); }
+.film-video {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+@media (min-aspect-ratio: 3/4) {
+  .film-video {
+    width: auto;
+    height: min(100%, 92vh);
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    border-radius: 24px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  }
+}
+.play-overlay { position: absolute; }
+.skip {
+  position: absolute;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 500 0.9rem 'Quicksand', sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- reveal ---------- */
+.reveal-bg { filter: brightness(0.5) saturate(1.1); }
+.reveal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(42, 24, 64, 0.2), rgba(42, 24, 64, 0.75));
+}
+.card {
+  z-index: 2;
+  padding: 36px 26px 28px;
+  margin: 0 16px;
+  border-radius: 28px;
+  background: rgba(42, 24, 64, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  width: min(100% - 32px, 460px);
+}
+.card h1 { margin-bottom: 6px; }
+.dates { font-weight: 700; font-size: 1.05rem; opacity: 0.92; }
+.divider {
+  height: 10px;
+  margin: 22px auto;
+  width: 70%;
+  background:
+    repeating-linear-gradient(90deg, var(--azulejo) 0 10px, var(--cream) 10px 20px);
+  border-radius: 4px;
+  opacity: 0.8;
+}
+.mail {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  font-weight: 700;
+}
+.mail-sending { opacity: 0.75; }
+.mail-sent { background: rgba(255, 126, 182, 0.22); }
+.replay {
+  margin-top: 18px;
+  background: none;
+  border: 0;
+  color: var(--cream);
+  opacity: 0.7;
+  font: 500 0.95rem 'Quicksand', sans-serif;
+  cursor: pointer;
+}
+
+.confetti { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.confetti span { position: absolute; top: 0; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}
