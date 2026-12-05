@@ -6,3 +6,4 @@ dist/
 # private: tickets, generated sources, Apps Script config with personal data
 media/
 apps-script/
+.impeccable/
