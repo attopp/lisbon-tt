@@ -158,7 +158,6 @@ function Reveal({ onReplay }) {
           <div className="perforation" aria-hidden="true" />
 
           <div className="pass-stub">
-            <span className="stub-kicker">Admit two · Vstup pro dva</span>
             <p className="stub-title">Karol G</p>
             <p className="stub-line">Tropitour · Estádio da Luz</p>
             <p className="stub-line">Pá 18. 6. 2027 · 19:00 · Porta 10 · Sector 08</p>
@@ -167,7 +166,7 @@ function Reveal({ onReplay }) {
         </motion.div>
 
         <motion.p className="hand hand-note" {...show(2.9)}>
-          Sbal se nalehko, jedeme spolu.
+          Moc tě miluji.
         </motion.p>
 
         <motion.p className={`mail mail-${mail}`} {...show(3.4)}>
