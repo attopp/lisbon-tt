@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { sendTickets } from './sendTickets.js'
-import Confetti from './Confetti.jsx'
 
 const BASE = import.meta.env.BASE_URL
 const VIDEO = `${BASE}video.mp4`
@@ -15,28 +14,69 @@ const fade = {
   exit: { opacity: 0, transition: { duration: 0.5 } },
 }
 
+const ease = [0.22, 1, 0.36, 1]
+
 function Intro({ onOpen }) {
-  const rise = (delay) => ({
-    initial: { opacity: 0, y: 14 },
-    animate: { opacity: 1, y: 0, transition: { delay, duration: 0.7 } },
+  const drop = (delay) => ({
+    initial: { opacity: 0, y: 10 },
+    animate: { opacity: 1, y: 0, transition: { delay, duration: 0.8, ease } },
   })
   return (
     <motion.section className="scene intro" {...fade}>
-      <div className="intro-bg" style={{ backgroundImage: `url(${POSTER})` }} />
-      <div className="intro-content">
-        <motion.p className="eyebrow" {...rise(0.2)}>
-          Terko,
-        </motion.p>
-        <motion.h1 {...rise(0.5)}>všechno nejlepší k&nbsp;narozeninám</motion.h1>
-        <motion.p className="hint" {...rise(1)}>
-          Mám pro tebe malý dárek. Zesil zvuk 🔊
-        </motion.p>
-        <motion.div {...rise(1.4)}>
-          <button className="btn" onClick={onOpen}>
-            Rozbal dárek 🎁
-          </button>
-        </motion.div>
-      </div>
+      <motion.article
+        className="envelope"
+        initial={{ y: 40, rotate: -2, opacity: 0 }}
+        animate={{ y: 0, rotate: -1.2, opacity: 1, transition: { duration: 1, ease } }}
+      >
+        <div className="envelope-inner">
+          <div className="stamp-row">
+            <p className="par-avion">
+              Par avion
+              <br />
+              <span>Letecky · Por avião</span>
+            </p>
+            <motion.div
+              className="stamp"
+              initial={{ rotate: 8, scale: 1.25, opacity: 0 }}
+              animate={{ rotate: 4, scale: 1, opacity: 1, transition: { delay: 0.6, duration: 0.5, ease } }}
+            >
+              <img src={POSTER} alt="" />
+              <span className="stamp-value">CZ · 5.12.</span>
+            </motion.div>
+            <motion.div
+              className="postmark"
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 1.4 }}
+              animate={{ opacity: 0.75, scale: 1, transition: { delay: 1.1, duration: 0.25 } }}
+            >
+              <span>PRAHA</span>
+              <span>· 2026 ·</span>
+            </motion.div>
+          </div>
+
+          <div className="address">
+            <motion.p className="hand hand-lg" {...drop(1.3)}>
+              Terko,
+            </motion.p>
+            <motion.h1 {...drop(1.6)}>
+              všechno nejlepší k&nbsp;narozeninám.
+            </motion.h1>
+            <motion.p className="note" {...drop(2)}>
+              Uvnitř je malý film. Pusť si ho se zvukem.
+            </motion.p>
+          </div>
+
+          <motion.button
+            className="rubber"
+            onClick={onOpen}
+            initial={{ opacity: 0, scale: 1.3, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: -3, transition: { delay: 2.4, duration: 0.3, ease } }}
+            whileTap={{ scale: 0.94 }}
+          >
+            Otevřít
+          </motion.button>
+        </div>
+      </motion.article>
     </motion.section>
   )
 }
@@ -52,38 +92,92 @@ function Reveal({ onReplay }) {
     }
   }, [])
 
-  const line = (delay) => ({
-    initial: { opacity: 0, y: 18 },
-    animate: { opacity: 1, y: 0, transition: { delay, duration: 0.7 } },
+  const show = (delay) => ({
+    initial: { opacity: 0 },
+    animate: { opacity: 1, transition: { delay, duration: 0.6 } },
   })
 
   return (
     <motion.section className="scene reveal" {...fade}>
       <div className="reveal-bg" style={{ backgroundImage: `url(${LISBON})` }} />
-      <Confetti />
-      <div className="card">
-        <motion.p className="eyebrow" {...line(0.3)}>
-          Sbal se, jedeme…
+
+      <div className="reveal-stack">
+        <motion.div
+          className="pass"
+          initial={{ clipPath: 'inset(0 0 100% 0)', y: -12 }}
+          animate={{ clipPath: 'inset(0 0 0% 0)', y: 0, transition: { duration: 1.6, ease: 'easeOut', delay: 0.3 } }}
+        >
+          <div className="pass-main">
+            <div className="pass-head">
+              <span>Palubní lístek</span>
+              <span>TAP · 2027</span>
+            </div>
+
+            <div className="pass-route">
+              <div>
+                <b>PRG</b>
+                <small>Praha</small>
+              </div>
+              <svg className="plane" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+              </svg>
+              <div>
+                <b>LIS</b>
+                <small>Lisabon</small>
+              </div>
+            </div>
+
+            <dl className="pass-grid">
+              <div>
+                <dt>Cestující</dt>
+                <dd>Terka + Honza</dd>
+              </div>
+              <div>
+                <dt>Let</dt>
+                <dd>TP1241</dd>
+              </div>
+              <div>
+                <dt>Odlet</dt>
+                <dd>St 16. 6. · 13:40</dd>
+              </div>
+              <div>
+                <dt>Zpět</dt>
+                <dd>Ne 20. 6. · 13:55</dd>
+              </div>
+            </dl>
+            <motion.div
+              className="approved"
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 2.2, rotate: -24 }}
+              animate={{ opacity: 0.9, scale: 1, rotate: -14, transition: { delay: 2.3, duration: 0.22, ease: 'easeIn' } }}
+            >
+              Parabéns!
+            </motion.div>
+          </div>
+
+          <div className="perforation" aria-hidden="true" />
+
+          <div className="pass-stub">
+            <span className="stub-kicker">Admit two · Vstup pro dva</span>
+            <p className="stub-title">Karol G</p>
+            <p className="stub-line">Tropitour · Estádio da Luz</p>
+            <p className="stub-line">Pá 18. 6. 2027 · 19:00 · Porta 10 · Sector 08</p>
+          </div>
+
+        </motion.div>
+
+        <motion.p className="hand hand-note" {...show(2.9)}>
+          Sbal se nalehko, jedeme spolu.
         </motion.p>
-        <motion.h1 {...line(0.8)}>do Lisabonu&nbsp;✈️</motion.h1>
-        <motion.p className="dates" {...line(1.3)}>
-          16.–20. června 2027
+
+        <motion.p className={`mail mail-${mail}`} {...show(3.4)}>
+          {mail === 'sending' && 'Posílám lístky do tvého mailu…'}
+          {mail === 'sent' && 'Lístky máš v mailu. Mrkni.'}
+          {mail === 'failed' && 'Lístky ti dám osobně.'}
         </motion.p>
-        <motion.div className="divider" {...line(1.9)} />
-        <motion.p className="eyebrow" {...line(2.3)}>
-          …a v pátek jdeme na
-        </motion.p>
-        <motion.h2 {...line(2.8)}>KAROL G 💃</motion.h2>
-        <motion.p className="dates" {...line(3.2)}>
-          Estádio da Luz · 18. 6. · 19:00
-        </motion.p>
-        <motion.p className={`mail mail-${mail}`} {...line(3.8)}>
-          {mail === 'sending' && 'Posílám ti lístky do mailu…'}
-          {mail === 'sent' && '💌 Mrkni do mailu, lístky už tam jsou'}
-          {mail === 'failed' && '💌 Lístky ti přinesu osobně 😘'}
-        </motion.p>
-        <motion.button className="replay" onClick={onReplay} {...line(4.4)}>
-          ↺ pustit znovu
+
+        <motion.button className="replay" onClick={onReplay} {...show(3.8)}>
+          Pustit film znovu
         </motion.button>
       </div>
     </motion.section>
@@ -138,13 +232,13 @@ export default function App() {
           onEnded={() => scene === 'film' && toReveal()}
         />
         {blocked && (
-          <button className="btn play-overlay" onClick={playFilm}>
-            ▶ Pustit
+          <button className="rubber play-overlay" onClick={playFilm}>
+            Pustit
           </button>
         )}
         {canSkip && scene === 'film' && (
           <button className="skip" onClick={toReveal}>
-            přeskočit ›
+            přeskočit
           </button>
         )}
       </section>
