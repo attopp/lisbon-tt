@@ -7,6 +7,7 @@ const BASE = import.meta.env.BASE_URL
 const VIDEO = `${BASE}video.mp4`
 const POSTER = `${BASE}poster.jpg`
 const LISBON = `${BASE}lisbon.jpg`
+const FIRST_FRAME = `${BASE}film-start.jpg`
 
 const fade = {
   initial: { opacity: 0 },
@@ -131,7 +132,7 @@ export default function App() {
           ref={videoRef}
           className="film-video"
           src={VIDEO}
-          poster={POSTER}
+          poster={FIRST_FRAME}
           playsInline
           preload="auto"
           onEnded={() => scene === 'film' && toReveal()}
